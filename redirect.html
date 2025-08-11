@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Spotify Auth Redirect</title></head>
+<body>
+<script>
+  // Parse access token from URL hash
+  const hash = window.location.hash.substring(1);
+  const params = new URLSearchParams(hash);
+  const accessToken = params.get('access_token');
+
+  if (accessToken && window.opener) {
+    window.opener.postMessage({ access_token: accessToken }, '*');
+    window.close();
+  } else {
+    document.body.innerText = "Failed to get access token.";
+  }
+</script>
+</body>
+</html>
